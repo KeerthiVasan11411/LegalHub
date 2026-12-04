@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+
+# Production builds
+dist/
+build/
+.vite/
+coverage/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Google Apps Script configuration
+.clasp.json
+.clasprc.json
+
+# Private credentials
+credentials.json
+service-account.json
+secrets.json
+*.pem
+*.key
+*.p12
+
+# Backup files and folders
+Asset_Master_Backup/
+Performance_Backup/
+*_Backup/
+*.bak
+styles_before_responsive.css
+
+# Archives
+*.zip
+*.rar
+*.7z
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+
+
+# Local deployment settings
+.dev.vars
+.wrangler/

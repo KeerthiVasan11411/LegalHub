@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {createDemoApi} from './src/demoApi.js';
+let now=new Date('2026-12-04T00:00:00Z');
+const api=createDemoApi(()=>now);
+const a=await api('availability');
+assert.equal(a.days.length,30);assert.equal(a.duration,30);assert.equal(a.days[2].slots.length,0);
+const p={name:'Demo User',phone:'9876543210',email:'demo@example.com',reason:'Demo request',consent:true,website:'',date:a.days[0].date,start:'09:00'};
+assert.equal((await api('book',{...p,consent:false})).code,'INVALID_INPUT');
+assert.equal((await api('book',p)).status,'Pending');
+assert.equal((await api('book',p)).code,'BOOKING_CONFLICT');
+assert.equal((await api('availability')).days[0].slots[0].available,false);
+assert.equal((await createDemoApi(()=>now)('availability')).days[0].slots[0].available,true);
+assert.equal((await api('book',{...p,phone:'1234567890'})).code,'INVALID_INPUT');
+console.log('9 demo assertions passed');
